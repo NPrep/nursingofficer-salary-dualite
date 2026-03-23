@@ -2,18 +2,19 @@ import React from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
-import CentralSalaries from './pages/CentralSalaries';
-import StateSalaries from './pages/StateSalaries';
-import NhmChoSalaries from './pages/NhmChoSalaries';
-import PayMatrix from './pages/PayMatrix';
-import InHandEstimator from './pages/InHandEstimator';
-import Courses from './pages/Courses';
-import SalaryDetail from './pages/SalaryDetail';
-import Blogs from './pages/Blogs';
-import BlogPost from './pages/BlogPost';
 import { RouterWrapper } from './next/RouterWrapper';
+import AiimsNursingOfficerSalary from './pages/AiimsNursingOfficerSalary';
+import RrbNursingSalary from './pages/RrbNursingSalary';
+import EsicNursingOfficerSalary from './pages/EsicNursingOfficerSalary';
+import NhmNursingSalary from './pages/NhmNursingSalary';
+import NursingOfficerSalary from './pages/NursingOfficerSalary';
+import NursingOfficerJobProfile from './pages/NursingOfficerJobProfile';
+import NursingOfficerCareerGrowth from './pages/NursingOfficerCareerGrowth';
+import StaffNurseSalary from './pages/StaffNurseSalary';
+import NursingSalaryDelhi from './pages/NursingSalaryDelhi';
+import NursingSalaryRajasthan from './pages/NursingSalaryRajasthan';
+import NursingSalaryUp from './pages/NursingSalaryUp';
 
-// Helper to scroll to top on route change
 const ScrollToTopHelper = () => {
   const { pathname } = useLocation();
   React.useEffect(() => {
@@ -33,16 +34,17 @@ function App({ initialPath = '/' }: AppProps) {
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/central-salaries" element={<CentralSalaries />} />
-          <Route path="/central-salaries/:slug" element={<SalaryDetail />} />
-          <Route path="/state-salaries" element={<StateSalaries />} />
-          <Route path="/state-salaries/:slug" element={<SalaryDetail />} />
-          <Route path="/nhm-cho-salaries" element={<NhmChoSalaries />} />
-          <Route path="/pay-matrix" element={<PayMatrix />} />
-          <Route path="/in-hand-estimator" element={<InHandEstimator />} />
-          <Route path="/courses" element={<Courses />} />
-          <Route path="/blogs" element={<Blogs />} />
-          <Route path="/blogs/:slug" element={<BlogPost />} />
+          <Route path="/nursing-officer-salary" element={<NursingOfficerSalary />} />
+          <Route path="/aiims-nursing-officer-salary" element={<AiimsNursingOfficerSalary />} />
+          <Route path="/rrb-nursing-salary" element={<RrbNursingSalary />} />
+          <Route path="/esic-nursing-officer-salary" element={<EsicNursingOfficerSalary />} />
+          <Route path="/nhm-nursing-salary" element={<NhmNursingSalary />} />
+          <Route path="/nursing-officer-job-profile" element={<NursingOfficerJobProfile />} />
+          <Route path="/nursing-officer-career-growth" element={<NursingOfficerCareerGrowth />} />
+          <Route path="/staff-nurse-salary" element={<StaffNurseSalary />} />
+          <Route path="/nursing-salary-delhi" element={<NursingSalaryDelhi />} />
+          <Route path="/nursing-salary-rajasthan" element={<NursingSalaryRajasthan />} />
+          <Route path="/nursing-salary-up" element={<NursingSalaryUp />} />
         </Routes>
       </Layout>
     </RouterWrapper>
