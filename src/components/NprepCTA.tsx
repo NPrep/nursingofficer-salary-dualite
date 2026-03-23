@@ -1,6 +1,6 @@
 import React from 'react';
 
-const NprepCTA = () => {
+const NPrepCTA = () => {
   return (
     <section className="py-12 px-6 bg-white">
       <div className="max-w-6xl mx-auto rounded-2xl border border-blue-100 bg-blue-50 p-8 shadow-sm">
