@@ -9,12 +9,13 @@ const Navbar = () => {
 
   const navLinks = [
     { name: 'Home', path: '/' },
-    { name: 'Central Salaries', path: '/central-salaries' },
-    { name: 'State Salaries', path: '/state-salaries' },
-    { name: 'NHM / CHO', path: '/nhm-cho-salaries' },
-    { name: 'Blogs', path: '/blogs' }, // Changed from Pay Matrix
-    { name: 'In-Hand Estimator', path: '/in-hand-estimator' },
-    { name: 'Courses', path: '/courses' },
+    { name: 'Nursing Officer Salary', path: '/nursing-officer-salary' },
+    { name: 'AIIMS Salary', path: '/aiims-nursing-officer-salary' },
+    { name: 'RRB Salary', path: '/rrb-nursing-salary' },
+    { name: 'ESIC Salary', path: '/esic-nursing-officer-salary' },
+    { name: 'Staff Nurse Salary', path: '/staff-nurse-salary' },
+    { name: 'Job Profile', path: '/nursing-officer-job-profile' },
+    { name: 'Career Growth', path: '/nursing-officer-career-growth' },
   ];
 
   const isActive = (path: string) => {
@@ -37,14 +38,13 @@ const Navbar = () => {
             </Link>
           </div>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex md:items-center md:space-x-1">
+          <div className="hidden md:flex md:items-center md:space-x-1 overflow-x-auto">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 to={link.path}
                 className={clsx(
-                  'px-3 py-2 rounded-md text-sm font-medium transition-colors',
+                  'px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors',
                   isActive(link.path)
                     ? 'text-primary bg-blue-50'
                     : 'text-gray-600 hover:text-primary hover:bg-gray-50'
@@ -53,15 +53,8 @@ const Navbar = () => {
                 {link.name}
               </Link>
             ))}
-            <Link
-              to="/in-hand-estimator"
-              className="ml-2 inline-flex items-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-dark hover:text-white"
-            >
-              Calculate Your Salary
-            </Link>
           </div>
 
-          {/* Mobile menu button */}
           <div className="flex items-center md:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
@@ -74,17 +67,9 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Mobile Menu */}
       {isOpen && (
         <div className="md:hidden nprep-mobile-drawer">
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-            <Link
-              to="/in-hand-estimator"
-              onClick={() => setIsOpen(false)}
-              className="block px-3 py-2 rounded-md text-base font-semibold text-white bg-primary"
-            >
-              Calculate Your Salary
-            </Link>
             {navLinks.map((link) => (
               <Link
                 key={link.name}
