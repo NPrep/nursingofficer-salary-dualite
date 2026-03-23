@@ -4,6 +4,13 @@ import { Link } from 'react-router-dom';
 import NprepCTA from '../components/NprepCTA';
 
 const Home = () => {
+  const popularTopics = [
+    { title: 'AIIMS Nursing Officer Salary', to: '/aiims-nursing-officer-salary', desc: 'Level 7 pay scale, allowances and growth path.' },
+    { title: 'RRB Nursing Salary', to: '/rrb-nursing-salary', desc: 'Railway nursing pay structure and in-hand range.' },
+    { title: 'ESIC Nursing Officer Salary', to: '/esic-nursing-officer-salary', desc: 'ESIC salary components and pay level insights.' },
+    { title: 'Staff Nurse Salary', to: '/staff-nurse-salary', desc: 'Government and private sector staff nurse pay.' },
+  ];
+
   return (
     <>
       <Head>
@@ -14,65 +21,56 @@ const Home = () => {
         />
       </Head>
 
-      <section className="bg-white py-12">
-        <div className="container-custom max-w-4xl">
-          <h1>Nursing Officer Salary in India</h1>
-
-          <p>
+      <section className="py-16 text-center bg-gray-50 px-6">
+        <div className="max-w-6xl mx-auto">
+          <h1 className="text-4xl font-bold mb-4">Nursing Officer Salary in India</h1>
+          <p className="text-gray-600 max-w-2xl mx-auto leading-relaxed">
             Nursing officers working in government hospitals receive salary based on pay level, allowances and
             experience.
           </p>
-
-          <h2>Popular Salary Topics</h2>
-          <ul>
-            <li>
-              <Link to="/aiims-nursing-officer-salary">AIIMS Nursing Officer Salary</Link>
-            </li>
-            <li>
-              <Link to="/rrb-nursing-salary">RRB Nursing Salary</Link>
-            </li>
-            <li>
-              <Link to="/esic-nursing-officer-salary">ESIC Nursing Officer Salary</Link>
-            </li>
-            <li>
-              <Link to="/staff-nurse-salary">Staff Nurse Salary</Link>
-            </li>
-          </ul>
-
-          <h2>What You Will Learn</h2>
-          <ul>
-            <li>Pay scale</li>
-            <li>Allowances</li>
-            <li>
-              <Link to="/nursing-officer-job-profile">Job profile</Link>
-            </li>
-            <li>
-              <Link to="/nursing-officer-career-growth">Career growth</Link>
-            </li>
-          </ul>
-
-          <h2>Explore More Salary Guides</h2>
-          <ul>
-            <li>
-              <Link to="/nursing-officer-salary">Nursing Officer Salary Overview</Link>
-            </li>
-            <li>
-              <Link to="/nhm-nursing-salary">NHM Nursing Salary</Link>
-            </li>
-            <li>
-              <Link to="/nursing-salary-delhi">Nursing Salary in Delhi</Link>
-            </li>
-            <li>
-              <Link to="/nursing-salary-rajasthan">Nursing Salary in Rajasthan</Link>
-            </li>
-            <li>
-              <Link to="/nursing-salary-up">Nursing Salary in Uttar Pradesh</Link>
-            </li>
-          </ul>
-
-          <NprepCTA />
         </div>
       </section>
+
+      <section className="py-12 px-6 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-2xl font-semibold mt-0 mb-3">Popular Salary Topics</h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            {popularTopics.map((topic) => (
+              <Link key={topic.title} to={topic.to} className="p-6 rounded-2xl shadow-md bg-white border border-gray-100 hover:shadow-lg transition-shadow">
+                <h3 className="text-xl font-semibold mb-2 text-gray-900">{topic.title}</h3>
+                <p className="text-gray-600 leading-relaxed">{topic.desc}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12 px-6 bg-gray-50">
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-6">
+          <div className="p-6 rounded-2xl shadow-md bg-white">
+            <h2 className="text-2xl font-semibold mt-0 mb-3">What You Will Learn</h2>
+            <ul className="space-y-2 text-gray-600">
+              <li>• Pay scale</li>
+              <li>• Allowances</li>
+              <li>• Job profile</li>
+              <li>• Career growth</li>
+            </ul>
+          </div>
+
+          <div className="p-6 rounded-2xl shadow-md bg-white">
+            <h2 className="text-2xl font-semibold mt-0 mb-3">Explore More Guides</h2>
+            <ul className="space-y-2 text-gray-600">
+              <li>• <Link to="/nursing-officer-salary" className="text-primary hover:underline">Nursing Officer Salary Overview</Link></li>
+              <li>• <Link to="/nhm-nursing-salary" className="text-primary hover:underline">NHM Nursing Salary</Link></li>
+              <li>• <Link to="/nursing-officer-job-profile" className="text-primary hover:underline">Nursing Officer Job Profile</Link></li>
+              <li>• <Link to="/nursing-officer-career-growth" className="text-primary hover:underline">Nursing Officer Career Growth</Link></li>
+              <li>• <Link to="/nursing-salary-delhi" className="text-primary hover:underline">Nursing Salary in Delhi</Link></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <NprepCTA />
     </>
   );
 };
